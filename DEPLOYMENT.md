@@ -137,9 +137,15 @@ Check `/api/health` first, since it isolates the problem:
 - **Returns Vercel's own 404 page** (HTML, not JSON) → the function was not created. Confirm `api/index.js` is committed (`git ls-files api/`) and that the root `package.json` lists `express` and `cors`.
 - **Returns a 500** → open the function logs. A `Cannot find module 'express'` there means the root `package.json` dependencies did not install.
 
-**Build fails on `vite: not found` or a missing Rolldown binary**
+**Build fails with `npm error ERESOLVE` / "Could not resolve dependency"**
 
-The build command installs frontend dependencies itself (`cd frontend && npm install && npm run build`). If you replaced it with `npm ci`, switch back — `npm install` re-resolves the platform-specific native binaries that Vite needs, which a lockfile generated on another OS may not carry.
+A peer dependency conflict — two packages disagree about a version. Read the log for the line beginning `peer`; it names the constraint being violated. This happened once already: `frontend/package.json` asked for `vite@^8`, while `@vitejs/plugin-react@4.7.0` only supports `vite@^4 || ^5 || ^6 || ^7`. The fix was to pin `vite` to `^7.3.6`, a version the plugin supports.
+
+Resist the urge to reach for `--force` or `--legacy-peer-deps`. They silence the check and install the broken combination anyway, which is how the mismatch survived locally long enough to reach the deploy in the first place. Pin a compatible version instead.
+
+**Build fails on `vite: not found`**
+
+The build command installs frontend dependencies itself (`cd frontend && npm install && npm run build`). Do not change it to `npm ci` — there is no `frontend/package-lock.json` committed, so `npm ci` fails outright, and `npm install` also re-resolves the platform-specific native binaries that Vite needs, which a lockfile generated on another OS may not carry.
 
 **Contact form returns 429**
 
