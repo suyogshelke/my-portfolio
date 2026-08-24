@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Animations — every keyframe on the site lives here.
+   Scroll reveal is driven by useScrollReveal, which flips data-reveal
+   from "hidden" to "shown" via IntersectionObserver.
+   ========================================================================== */
+
+/* ------------------------------------------------------------ scroll reveal */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal-dir='left'] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+[data-reveal-dir='right'] {
+  transform: translate3d(34px, 0, 0);
+}
+
+[data-reveal-dir='scale'] {
+  transform: scale(0.94);
+}
+
+[data-reveal-dir='blur'] {
+  filter: blur(10px);
+  transition-property: opacity, transform, filter;
+}
+
+[data-reveal='shown'][data-reveal-dir='left'],
+[data-reveal='shown'][data-reveal-dir='right'],
+[data-reveal='shown'][data-reveal-dir='scale'] {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal='shown'][data-reveal-dir='blur'] {
+  filter: blur(0);
+}
+
+/* Once revealed, drop the compositor hint so we don't hold layers forever. */
+[data-reveal='shown'] {
+  will-change: auto;
+}
+
+/* -------------------------------------------------------- ambient / hero */
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -6%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-5%, 4%, 0) scale(0.94);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(var(--mint-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-40%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grow-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ------------------------------------------------------------- utilities */
+
+.anim-rise {
+  animation: rise-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.anim-fade {
+  animation: fade-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.anim-pop {
+  animation: pop-in var(--dur-mid) var(--ease-spring) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.anim-float {
+  animation: float-soft 6s var(--ease-in-out) infinite;
+}
+
+/* Sweeping highlight used on skeletons and the CTA button. */
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+
+/* ==========================================================================
+   Reduced motion — the contract.
+   Everything still appears; nothing moves. Elements that rely on a reveal
+   class for visibility are forced visible so no content is ever lost.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

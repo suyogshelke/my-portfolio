@@ -1,0 +1,18 @@
+{
+  "name": "suyog-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive portfolio — React frontend and Express API deployed as a single Vercel project",
+  "author": "Suyog Shelke",
+  "license": "MIT",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev": "cd frontend && npm run dev",
+    "dev:api": "cd backend && npm run dev",
+    "sync-content": "node scripts/sync-content.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
