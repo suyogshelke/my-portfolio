@@ -58,8 +58,12 @@ export default function About({ profile, strengths, languages, interests }) {
           <aside className="about__aside">
             <Reveal dir="right" delay={120}>
               <div className="about__portrait glass glass--lit">
-                <div className="about__portrait-mark" aria-hidden="true">
-                  <span className="about__portrait-initials">{profile.initials}</span>
+                <div className="about__portrait-mark">
+                  <img
+                    className="about__portrait-image"
+                    src="/suyog1.jpg"
+                    alt={`${profile.name} portrait`}
+                  />
                   <span className="about__portrait-ring" />
                 </div>
                 <p className="about__portrait-name">{profile.name}</p>

@@ -444,23 +444,19 @@
   margin: 0 auto var(--space-4);
 }
 
-.about__portrait-initials {
-  font-family: var(--font-display);
-  font-size: var(--step-4);
-  font-weight: 700;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.about__portrait-image {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
 }
 
 .about__portrait-ring {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px solid transparent;
-  background: linear-gradient(var(--surface-1), var(--surface-1)) padding-box,
-    var(--gradient-brand) border-box;
+  border: 1.5px solid var(--mint);
   animation: spin-slow 12s linear infinite;
 }
 
