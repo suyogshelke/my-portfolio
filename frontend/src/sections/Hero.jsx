@@ -1,4 +1,5 @@
 import { useCallback, useRef } from 'react';
+import Hero3DShowcase from '../components/Hero3DShowcase';
 import Icon from '../components/Icon';
 import MagneticButton from '../components/MagneticButton';
 import Reveal from '../components/Reveal';
@@ -8,7 +9,11 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 /** One stat in the hero rail — counts up when the rail scrolls into view. */
 function Stat({ stat, active, index }) {
-  const value = useCountUp(stat.value, { decimals: stat.decimals, active, duration: 1500 + index * 180 });
+  const value = useCountUp(stat.value, {
+    decimals: stat.decimals,
+    active,
+    duration: 1500 + index * 180,
+  });
 
   return (
     <div className="stat" style={{ '--delay': `${index * 90}ms` }}>
@@ -22,21 +27,13 @@ function Stat({ stat, active, index }) {
   );
 }
 
-export default function Hero({ profile, stats, apiStatus }) {
+export default function Hero({ profile, stats, apiStatus, github, motionPaused }) {
   const { text, done } = useTypewriter(profile.roles);
-  const [statsRef, statsState] = useScrollReveal({ threshold: 0.3 });
+  const [statsRef, statsState] = useScrollReveal({ threshold: 0.2 });
   const nameRef = useRef(null);
 
-  // The resume is a static asset in frontend/public/, so it is served directly
-  // by the CDN rather than through the API — that works on Vercel, where files
-  // read at runtime by the serverless function are not guaranteed to be bundled.
   const resumeUrl = `/${profile.resumeFile}`;
 
-  /**
-   * The signature move: the pointer's position is written to --lx/--ly on
-   * the name, and CSS uses it as the centre of a radial gradient that is
-   * clipped to the letterforms. Moving the mouse sweeps light across the type.
-   */
   const onNameMove = useCallback((e) => {
     const el = nameRef.current;
     if (!el) return;
@@ -52,88 +49,108 @@ export default function Hero({ profile, stats, apiStatus }) {
     el.style.setProperty('--ly', '50%');
   }, []);
 
+  const contributions = github?.contributions?.totalLastYear;
+  const publicRepos = github?.profile?.publicRepos;
+
   return (
     <section className="hero" id="top">
       <div className="hero__inner shell">
-        <div className="hero__status anim-rise" style={{ '--delay': '80ms' }}>
-          <span className={`hero__pulse ${profile.available ? 'is-live' : ''}`} />
-          <span className="hero__status-text mono">{profile.status}</span>
-        </div>
+        <div className="hero__layout">
+          <div className="hero__copy">
+            <div className="hero__pills anim-rise" style={{ '--delay': '80ms' }}>
+              <div className="hero__status">
+                <span className={`hero__pulse ${profile.available ? 'is-live' : ''}`} />
+                <span className="hero__status-text mono">{profile.status}</span>
+              </div>
 
-        <h1
-          className="hero__name"
-          ref={nameRef}
-          onPointerMove={onNameMove}
-          onPointerLeave={resetName}
-          data-cursor="hover"
-        >
-          <span className="hero__name-line anim-rise" style={{ '--delay': '160ms' }}>
-            Suyog
-          </span>
-          <span className="hero__name-line anim-rise" style={{ '--delay': '260ms' }}>
-            Shelke
-          </span>
-        </h1>
-
-        <div className="hero__typed anim-rise" style={{ '--delay': '380ms' }}>
-          <span className="hero__typed-prefix">I build</span>
-          <span className="hero__typed-text">
-            {text}
-            <span className={`hero__caret ${done ? 'is-still' : ''}`} aria-hidden="true" />
-          </span>
-        </div>
-
-        <p className="hero__summary anim-rise" style={{ '--delay': '460ms' }}>
-          {profile.summary}
-        </p>
-
-        <div className="hero__meta anim-rise" style={{ '--delay': '540ms' }}>
-          <span className="hero__meta-item">
-            <Icon name="pin" size={14} />
-            {profile.location}
-          </span>
-          <span className="hero__meta-sep" aria-hidden="true" />
-          <a className="hero__meta-item hero__meta-item--link" href={`mailto:${profile.email}`}>
-            <Icon name="mail" size={14} />
-            {profile.email}
-          </a>
-        </div>
-
-        <div className="hero__actions anim-rise" style={{ '--delay': '620ms' }}>
-          <MagneticButton href="#projects" variant="primary">
-            See my work
-            <Icon name="arrow" size={16} />
-          </MagneticButton>
-
-          <MagneticButton href="#contact" variant="ghost">
-            Get in touch
-          </MagneticButton>
-
-          <a className="hero__resume" href={resumeUrl} download>
-            <Icon name="download" size={15} />
-            Resume
-          </a>
-
-          <div className="hero__socials">
-            {profile.socials.map((social, i) => (
-              <a
-                key={social.label}
-                className="hero__social"
-                href={social.url}
-                target={social.url.startsWith('http') ? '_blank' : undefined}
-                rel="noreferrer noopener"
-                aria-label={social.label}
-                title={`${social.label} — ${social.handle}`}
-                style={{ '--delay': `${700 + i * 70}ms` }}
-              >
-                <Icon name={social.icon} size={17} />
+              <a href="#github" className="hero__gh-pill mono" title="Jump to GitHub activity status">
+                <Icon name="github" size={13} />
+                <span>
+                  {contributions != null
+                    ? `${contributions} contribs · ${publicRepos ?? 37} repos`
+                    : `@${profile.handle}`}
+                </span>
               </a>
-            ))}
+            </div>
+
+            <h1
+              className="hero__name"
+              ref={nameRef}
+              onPointerMove={onNameMove}
+              onPointerLeave={resetName}
+              data-cursor="hover"
+            >
+              <span className="hero__name-line anim-rise" style={{ '--delay': '160ms' }}>
+                Suyog
+              </span>
+              <span className="hero__name-line anim-rise" style={{ '--delay': '260ms' }}>
+                Shelke
+              </span>
+            </h1>
+
+            <div className="hero__typed anim-rise" style={{ '--delay': '380ms' }}>
+              <span className="hero__typed-prefix">I build</span>
+              <span className="hero__typed-text">
+                {text}
+                <span className={`hero__caret ${done ? 'is-still' : ''}`} aria-hidden="true" />
+              </span>
+            </div>
+
+            <p className="hero__summary anim-rise" style={{ '--delay': '460ms' }}>
+              {profile.summary}
+            </p>
+
+            <div className="hero__meta anim-rise" style={{ '--delay': '540ms' }}>
+              <span className="hero__meta-item">
+                <Icon name="pin" size={14} />
+                {profile.location}
+              </span>
+              <span className="hero__meta-sep" aria-hidden="true" />
+              <a className="hero__meta-item hero__meta-item--link" href={`mailto:${profile.email}`}>
+                <Icon name="mail" size={14} />
+                {profile.email}
+              </a>
+            </div>
+
+            <div className="hero__actions anim-rise" style={{ '--delay': '620ms' }}>
+              <MagneticButton href="#projects" variant="primary">
+                See my work
+                <Icon name="arrow" size={16} />
+              </MagneticButton>
+
+              <MagneticButton href="#contact" variant="ghost">
+                Get in touch
+              </MagneticButton>
+
+              <a className="hero__resume" href={resumeUrl} download>
+                <Icon name="download" size={15} />
+                Resume
+              </a>
+
+              <div className="hero__socials">
+                {profile.socials.map((social, i) => (
+                  <a
+                    key={social.label}
+                    className="hero__social"
+                    href={social.url}
+                    target={social.url.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer noopener"
+                    aria-label={social.label}
+                    title={`${social.label} — ${social.handle}`}
+                    style={{ '--delay': `${700 + i * 70}ms` }}
+                  >
+                    <Icon name={social.icon} size={17} />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
+
+          <Hero3DShowcase profile={profile} github={github} motionPaused={motionPaused} />
         </div>
 
         <div
-          className="hero__stats"
+          className="hero__stats glass glass--lit"
           ref={statsRef}
           data-reveal={statsState}
           data-reveal-dir="up"

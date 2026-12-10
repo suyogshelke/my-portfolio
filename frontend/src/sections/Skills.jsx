@@ -3,17 +3,12 @@ import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-/**
- * A skill row with a meter that grows to `level` when scrolled into view.
- * The width is set inline from a CSS variable so the transition in
- * sections.css handles the easing.
- */
 function SkillRow({ skill, index, active }) {
   return (
     <li className="skill" style={{ '--delay': `${index * 70}ms` }}>
       <div className="skill__head">
         <span className="skill__name">{skill.name}</span>
-        <span className="skill__level mono">{active ? skill.level : 0}</span>
+        <span className="skill__level mono">{active ? skill.level : 0}%</span>
       </div>
       <div
         className="skill__track"
@@ -36,7 +31,7 @@ function SkillRow({ skill, index, active }) {
 }
 
 function SkillGroup({ group, index }) {
-  const [ref, state] = useScrollReveal({ threshold: 0.25 });
+  const [ref, state] = useScrollReveal({ threshold: 0.2 });
   const active = state === 'shown';
 
   return (
@@ -64,8 +59,7 @@ function SkillGroup({ group, index }) {
   );
 }
 
-export default function Skills({ skills, certifications, workshops }) {
-  // Duplicated once so the marquee can loop seamlessly at -50%.
+export default function Skills({ skills, certifications, workshops, motionPaused, onToggleMotion }) {
   const ticker = skills.flatMap((g) => g.items.map((i) => i.name));
 
   return (
@@ -73,8 +67,8 @@ export default function Skills({ skills, certifications, workshops }) {
       <div className="shell">
         <SectionHeader
           eyebrow="Skills"
-          title="What I work with"
-          lead="Levels are my own honest read — where I would be comfortable being handed a ticket versus where I would still be reading docs."
+          title="Technical toolkit"
+          lead="Languages, frameworks, databases, platforms, and core engineering concepts I ship with."
         />
 
         <div className="skills__grid">
@@ -84,23 +78,34 @@ export default function Skills({ skills, certifications, workshops }) {
         </div>
       </div>
 
-      {/* Full-bleed marquee — a breather between two dense grids. */}
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee__track">
-          {[...ticker, ...ticker].map((item, i) => (
-            <span key={i} className="marquee__item mono">
-              {item}
-              <span className="marquee__sep">/</span>
-            </span>
-          ))}
+      {/* Full-bleed marquee with accessible keyboard pause/play button (WCAG 2.2.2) */}
+      <div className="marquee-wrap">
+        <div className={`marquee ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
+          <div className="marquee__track">
+            {[...ticker, ...ticker].map((item, i) => (
+              <span key={i} className="marquee__item mono">
+                {item}
+                <span className="marquee__sep">/</span>
+              </span>
+            ))}
+          </div>
         </div>
+        <button
+          type="button"
+          className="marquee__toggle mono"
+          onClick={onToggleMotion}
+          aria-label={motionPaused ? 'Play scrolling skill ticker' : 'Pause scrolling skill ticker'}
+        >
+          <Icon name={motionPaused ? 'play' : 'pause'} size={12} />
+          <span>{motionPaused ? 'Play ticker' : 'Pause ticker'}</span>
+        </button>
       </div>
 
       <div className="shell">
         <div className="certs">
           <Reveal dir="up">
             <h3 className="certs__title">
-              Certifications
+              Certifications & Bootcamps
               <span className="certs__rule" aria-hidden="true" />
             </h3>
           </Reveal>
@@ -112,6 +117,7 @@ export default function Skills({ skills, certifications, workshops }) {
                 <div className="cert__body">
                   <h4 className="cert__name">{cert.name}</h4>
                   <p className="cert__issuer">{cert.issuer}</p>
+                  {cert.summary && <p className="cert__summary">{cert.summary}</p>}
                   <ul className="cert__topics">
                     {cert.topics.map((topic) => (
                       <li key={topic} className="chip chip--ghost chip--sm">

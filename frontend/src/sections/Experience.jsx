@@ -5,10 +5,6 @@ import SectionHeader from '../components/SectionHeader';
 
 /**
  * Vertical timeline whose spine fills as you scroll past it.
- *
- * The fill is a scaleY on an absolutely-positioned overlay, driven by how
- * far the container has travelled through the viewport. Read inside rAF so
- * the scroll handler stays cheap.
  */
 function useSpineFill() {
   const ref = useRef(null);
@@ -23,8 +19,6 @@ function useSpineFill() {
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      // Start filling when the top reaches 70% down the viewport,
-      // finish when the bottom passes 60%.
       const start = window.innerHeight * 0.7;
       const end = window.innerHeight * 0.6;
       const total = rect.height + start - end;
@@ -61,12 +55,11 @@ export default function Experience({ experience }) {
         <SectionHeader
           eyebrow="Experience"
           title="Where I have worked"
-          lead="Two internships in one summer, in two different stacks. Both taught me more about reading code than writing it."
+          lead="Two Python internships applying object-oriented design, algorithms, complexity analysis, and production pull requests."
           count={experience.length}
         />
 
         <div className="timeline" ref={spineRef}>
-          {/* Spine: static track + scroll-driven fill */}
           <div className="timeline__spine" aria-hidden="true">
             <span className="timeline__spine-fill" style={{ transform: `scaleY(${fill})` }} />
           </div>

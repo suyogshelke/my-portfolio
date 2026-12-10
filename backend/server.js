@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 
 const portfolioRoutes = require('./routes/portfolio');
+const githubRoutes = require('./routes/github');
 const contactRoutes = require('./routes/contact');
 const rateLimit = require('./middleware/rateLimit');
 
@@ -51,6 +52,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/portfolio', portfolioRoutes);
+app.use('/api/github', githubRoutes);
 
 // 5 messages per 15 minutes per IP keeps the inbox clean.
 app.use('/api/contact', rateLimit({ windowMs: 15 * 60 * 1000, max: 5 }), contactRoutes);
@@ -75,6 +77,7 @@ if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`\n  Portfolio API running on http://localhost:${PORT}`);
     console.log(`  Content     GET  /api/portfolio`);
+    console.log(`  GitHub      GET  /api/github`);
     console.log(`  Contact     POST /api/contact`);
     console.log(`  Health      GET  /api/health`);
     console.log(`  Allowing    ${allowedOrigins.join(', ')}\n`);

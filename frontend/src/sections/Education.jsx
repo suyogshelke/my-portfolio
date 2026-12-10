@@ -8,7 +8,7 @@ function EduCard({ item, index }) {
   const active = state === 'shown';
 
   const pct = Math.round((parseFloat(item.score) / item.scoreMax) * 100);
-  const circumference = 2 * Math.PI * 26; // r = 26
+  const circumference = 2 * Math.PI * 26;
   const offset = active ? circumference * (1 - pct / 100) : circumference;
 
   return (
@@ -19,7 +19,7 @@ function EduCard({ item, index }) {
       style={{ '--reveal-delay': `${index * 90}ms` }}
       className={`edu glass glass--lit ${item.current ? 'edu--current' : ''}`}
     >
-      {item.current && <span className="edu__flag mono">Now</span>}
+      {item.current && <span className="edu__flag mono">Current</span>}
 
       <div className="edu__ring" aria-hidden="true">
         <svg viewBox="0 0 60 60" className="edu__ring-svg">
@@ -65,7 +65,7 @@ export default function Education({ education }) {
         <SectionHeader
           eyebrow="Education"
           title="The academic trail"
-          lead="From a class-ten distinction to a master's in progress — the through-line is computing, picked early and never dropped."
+          lead="From a B.C.A. in Applied Data Science to an M.C.A. in progress — building rigorous foundations in algorithms, databases, and full-stack engineering."
           align="center"
         />
 
@@ -77,7 +77,7 @@ export default function Education({ education }) {
 
         <Reveal dir="up" className="education__foot">
           <p className="education__foot-text mono">
-            Currently at MIT World Peace University, Pune · MCA 2025 – 2027
+            MIT World Peace University, Pune · M.C.A. 2025 – 2027 · B.C.A. Applied Data Science (8.01/10)
           </p>
         </Reveal>
       </div>

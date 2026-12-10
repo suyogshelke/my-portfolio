@@ -1,7 +1,5 @@
 /* ==========================================================================
-   Animations — every keyframe on the site lives here.
-   Scroll reveal is driven by useScrollReveal, which flips data-reveal
-   from "hidden" to "shown" via IntersectionObserver.
+   Animations — keyframes, scroll reveals, 3D motion, and View Transitions
    ========================================================================== */
 
 /* ------------------------------------------------------------ scroll reveal */
@@ -19,6 +17,7 @@
 [data-reveal='shown'] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
 [data-reveal-dir='left'] {
@@ -48,12 +47,7 @@
   filter: blur(0);
 }
 
-/* Once revealed, drop the compositor hint so we don't hold layers forever. */
-[data-reveal='shown'] {
-  will-change: auto;
-}
-
-/* -------------------------------------------------------- ambient / hero */
+/* -------------------------------------------------------- ambient & 3D */
 
 @keyframes aurora-drift {
   0%,
@@ -71,16 +65,55 @@
 @keyframes float-soft {
   0%,
   100% {
-    transform: translateY(0);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-10px);
+    translate: 0 -10px;
+  }
+}
+
+@keyframes orbit-spin-1 {
+  from {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-spin-2 {
+  from {
+    transform: rotateX(-58deg) rotateY(32deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(-58deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbit-spin-3 {
+  from {
+    transform: rotateX(24deg) rotateY(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(24deg) rotateY(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes cube-rotate {
+  0% {
+    transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(18deg) rotateY(180deg) rotateZ(6deg);
+  }
+  100% {
+    transform: rotateX(-18deg) rotateY(360deg) rotateZ(0deg);
   }
 }
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0.5);
+    box-shadow: 0 0 0 0 rgba(var(--mint-rgb), 0.55);
   }
   70% {
     box-shadow: 0 0 0 12px rgba(var(--mint-rgb), 0);
@@ -173,67 +206,108 @@
   }
 }
 
-@keyframes grow-line {
-  from {
-    transform: scaleY(0);
+@keyframes bar-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.86);
   }
-  to {
+  50% {
     transform: scaleY(1);
   }
 }
 
 /* ------------------------------------------------------------- utilities */
 
-.anim-rise {
-  animation: rise-in var(--dur-slow) var(--ease-out) both;
-  animation-delay: var(--delay, 0ms);
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .anim-fade {
+    animation: fade-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .anim-pop {
+    animation: pop-in var(--dur-mid) var(--ease-spring) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .anim-float {
+    animation: float-soft 6s var(--ease-in-out) infinite;
+  }
 }
 
-.anim-fade {
-  animation: fade-in var(--dur-slow) var(--ease-out) both;
-  animation-delay: var(--delay, 0ms);
+/* Native Scroll-Driven 3D Section Header Entry (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes section-3d-enter {
+      from {
+        opacity: 0.25;
+        transform: perspective(1000px) rotateX(10deg) translateY(28px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+      }
+    }
+
+    .section-head {
+      animation: section-3d-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
 }
 
-.anim-pop {
-  animation: pop-in var(--dur-mid) var(--ease-spring) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-.anim-float {
-  animation: float-soft 6s var(--ease-in-out) infinite;
-}
-
-/* Sweeping highlight used on skeletons and the CTA button. */
-.shimmer {
-  background-image: linear-gradient(
-    100deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.14) 45%,
-    transparent 70%
-  );
-  background-size: 220% 100%;
-  animation: shimmer 2.6s linear infinite;
+/* Smooth View Transitions for theme toggles & project filter tabs */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-out);
+  }
 }
 
 /* ==========================================================================
-   Reduced motion — the contract.
-   Everything still appears; nothing moves. Elements that rely on a reveal
-   class for visibility are forced visible so no content is ever lost.
+   Reduced motion — content remains visible; spatial movement is omitted,
+   while non-motion colour transitions remain intact.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    transition: none !important;
+  }
+
+  .aurora__blob,
+  .hero-3d__ring,
+  .hero-3d__prism-cube,
+  .hero-3d__float,
+  .about__portrait-ring,
+  .marquee__track,
+  .hero__pulse.is-live,
+  .hero-3d__live-dot,
+  .gh-badge__dot,
+  .contact__response-dot,
+  .hero__scroll-dot,
+  .loader__ring,
+  .loader__cube,
+  .project__preview-bars span {
+    animation: none !important;
+  }
+
+  .tilt,
+  .magnetic,
+  .hero-3d__scene {
+    transform: none !important;
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease !important;
   }
 }

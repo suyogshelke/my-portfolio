@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 const STORAGE_KEY = 'ss-portfolio-theme';
 
@@ -15,8 +16,7 @@ function getInitialTheme() {
 
 /**
  * Theme state mirrored onto <html data-theme> so the token file can swap
- * every colour. Choice is persisted; if the user never chose, we keep
- * following the OS.
+ * every colour. Uses View Transitions on toggle when supported and motion is allowed.
  */
 export function useTheme() {
   const [theme, setTheme] = useState(getInitialTheme);
@@ -40,7 +40,7 @@ export function useTheme() {
     return () => mq.removeEventListener('change', onChange);
   }, [userChose]);
 
-  const toggle = () => {
+  const applyToggle = () => {
     setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
       try {
@@ -51,6 +51,20 @@ export function useTheme() {
       return next;
     });
     setUserChose(true);
+  };
+
+  const toggle = () => {
+    if (
+      typeof document !== 'undefined' &&
+      'startViewTransition' in document &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.startViewTransition(() => {
+        flushSync(applyToggle);
+      });
+    } else {
+      applyToggle();
+    }
   };
 
   return { theme, toggle };

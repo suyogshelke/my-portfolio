@@ -2,34 +2,34 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 /**
- * Ambient constellation background on a full-viewport canvas.
- *
- * Particles drift slowly and link to nearby neighbours with faint lines;
- * the pointer gently repels the ones near it. Density scales with screen
- * area (capped) and the canvas is DPR-aware so it stays crisp. Skipped
- * entirely under reduced motion.
+ * 3D-projected ambient constellation & motion-graphics particle field.
+ * Particles drift across x/y/z depth, link in translucent chromatic gradients,
+ * and gently repel from the pointer. Pauses cleanly when `paused` or reduced motion is active.
  */
-export default function ParticleField() {
+export default function ParticleField({ paused = false }) {
   const canvasRef = useRef(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (reduced) return;
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    let width, height, dpr;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
     let particles = [];
-    let raf;
+    let raf = 0;
     const pointer = { x: -9999, y: -9999 };
 
     const brand = () => {
       const styles = getComputedStyle(document.documentElement);
-      const rgb = styles.getPropertyValue('--mint-rgb').trim() || '53, 240, 160';
-      const link = styles.getPropertyValue('--cyan-rgb').trim() || '56, 214, 255';
-      return { rgb, link };
+      const mint = styles.getPropertyValue('--mint-rgb').trim() || '53, 240, 160';
+      const cyan = styles.getPropertyValue('--cyan-rgb').trim() || '56, 214, 255';
+      const violet = styles.getPropertyValue('--violet-rgb').trim() || '139, 124, 255';
+      return [mint, cyan, violet];
     };
-    let colours = brand();
+    let palette = brand();
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -39,69 +39,93 @@ export default function ParticleField() {
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // ~1 particle per 14k px², capped so laptops don't melt.
-      const count = Math.min(Math.round((width * height) / 14000), 90);
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        r: Math.random() * 1.6 + 0.6,
-      }));
+      const count = Math.min(Math.round((width * height) / 14500), 88);
+      particles = Array.from({ length: count }, (_, idx) => {
+        const z = 0.45 + Math.random() * 0.95; // perspective depth scalar
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          z,
+          vx: (Math.random() - 0.5) * 0.26 * z,
+          vy: (Math.random() - 0.5) * 0.26 * z,
+          vz: (Math.random() - 0.5) * 0.0025,
+          r: (Math.random() * 1.6 + 0.8) * z,
+          hueIndex: idx % 3,
+        };
+      });
     }
 
-    function step() {
+    function drawFrame(animate) {
       ctx.clearRect(0, 0, width, height);
-      const linkDist = 130;
+      const linkDist = 142;
 
-      for (let i = 0; i < particles.length; i++) {
+      for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
 
-        // Pointer repulsion.
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const dist2 = dx * dx + dy * dy;
-        if (dist2 < 120 * 120) {
-          const d = Math.sqrt(dist2) || 1;
-          const force = (120 - d) / 120;
-          p.vx += (dx / d) * force * 0.35;
-          p.vy += (dy / d) * force * 0.35;
+        if (animate) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist2 = dx * dx + dy * dy;
+          if (dist2 < 140 * 140) {
+            const d = Math.sqrt(dist2) || 1;
+            const force = ((140 - d) / 140) * p.z;
+            p.vx += (dx / d) * force * 0.34;
+            p.vy += (dy / d) * force * 0.34;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.z += p.vz;
+
+          if (p.z < 0.4 || p.z > 1.45) p.vz *= -1;
+          p.vx *= 0.988;
+          p.vy *= 0.988;
+
+          if (p.x < -24) p.x = width + 24;
+          if (p.x > width + 24) p.x = -24;
+          if (p.y < -24) p.y = height + 24;
+          if (p.y > height + 24) p.y = -24;
         }
 
-        p.x += p.vx;
-        p.y += p.vy;
-        // Friction so repulsion doesn't accumulate into pinball.
-        p.vx *= 0.99;
-        p.vy *= 0.99;
+        const rgb = palette[p.hueIndex] || palette[0];
+        const alpha = Math.min(0.85, 0.3 + p.z * 0.38);
 
-        // Wrap around edges.
-        if (p.x < -20) p.x = width + 20;
-        if (p.x > width + 20) p.x = -20;
-        if (p.y < -20) p.y = height + 20;
-        if (p.y > height + 20) p.y = -20;
+        // Soft translucent outer halo for 3D bokeh depth
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${alpha * 0.14})`;
+        ctx.fill();
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${colours.rgb}, 0.7)`;
+        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
         ctx.fill();
 
-        // Links to neighbours (start at j=i+1 to avoid drawing twice).
-        for (let j = i + 1; j < particles.length; j++) {
+        for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
           const lx = p.x - q.x;
           const ly = p.y - q.y;
           const ld = Math.hypot(lx, ly);
           if (ld < linkDist) {
+            const depthWeight = (p.z + q.z) * 0.5;
+            const lineAlpha = 0.15 * (1 - ld / linkDist) * depthWeight;
+            const grad = ctx.createLinearGradient(p.x, p.y, q.x, q.y);
+            grad.addColorStop(0, `rgba(${palette[p.hueIndex]}, ${lineAlpha})`);
+            grad.addColorStop(1, `rgba(${palette[q.hueIndex]}, ${lineAlpha})`);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${colours.link}, ${0.12 * (1 - ld / linkDist)})`;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = Math.max(0.6, depthWeight * 0.85);
             ctx.stroke();
           }
         }
       }
-      raf = requestAnimationFrame(step);
+    }
+
+    function loop() {
+      drawFrame(true);
+      raf = requestAnimationFrame(loop);
     }
 
     const onPointer = (e) => {
@@ -112,14 +136,23 @@ export default function ParticleField() {
       pointer.x = -9999;
       pointer.y = -9999;
     };
-    // Re-read brand colours after a theme switch.
+
     const themeObserver = new MutationObserver(() => {
-      colours = brand();
+      palette = brand();
+      if (reduced || paused) drawFrame(false);
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
 
     resize();
-    step();
+    if (reduced || paused) {
+      drawFrame(false);
+    } else {
+      loop();
+    }
+
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('pointerleave', onLeave);
@@ -131,7 +164,7 @@ export default function ParticleField() {
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('pointerleave', onLeave);
     };
-  }, [reduced]);
+  }, [reduced, paused]);
 
   if (reduced) return null;
   return <canvas ref={canvasRef} className="particle-field" aria-hidden="true" />;

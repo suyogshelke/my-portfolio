@@ -1,21 +1,25 @@
 /* ==========================================================================
    Design tokens
    One place for every colour, size, duration and easing curve on the site.
-   Change a value here and it propagates everywhere.
    ========================================================================== */
 
 :root {
+  --in-oklab: ;
+  --in-oklch: ;
+
   /* ---------------------------------------------------------- brand hues */
   --mint: #35f0a0;
   --mint-dim: #1fc47e;
   --cyan: #38d6ff;
   --cyan-dim: #1aa8cf;
   --violet: #8b7cff;
+  --magenta: #f472b6;
   --amber: #ffc266;
 
   --mint-rgb: 53, 240, 160;
   --cyan-rgb: 56, 214, 255;
   --violet-rgb: 139, 124, 255;
+  --magenta-rgb: 244, 114, 182;
 
   /* ------------------------------------------------------- dark surfaces */
   --void: #07080b;
@@ -24,48 +28,59 @@
   --surface-2: #161a23;
   --surface-3: #1e232e;
 
-  --ink: #e8ecf2;
-  --ink-soft: #aeb6c4;
-  --ink-mute: #7c8493;
-  --ink-faint: #565d6b;
+  --ink: #eef2f8;
+  --ink-soft: #b6bfce;
+  --ink-mute: #828b9c;
+  --ink-faint: #5b6373;
 
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
 
-  /* Glass recipe — used by .glass and every card variant. */
-  --glass-bg: rgba(255, 255, 255, 0.035);
-  --glass-bg-hover: rgba(255, 255, 255, 0.055);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-blur: 14px;
-  --glass-highlight: rgba(255, 255, 255, 0.12);
+  /* Translucent glass recipe — layered depth + chromatic rim */
+  --glass-bg: rgba(16, 20, 29, 0.56);
+  --glass-bg-hover: rgba(22, 27, 40, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: 18px;
+  --glass-highlight: rgba(255, 255, 255, 0.2);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, 0.85);
-  --glow-mint: 0 0 0 1px rgba(var(--mint-rgb), 0.28), 0 8px 40px -8px rgba(var(--mint-rgb), 0.32);
-  --glow-cyan: 0 0 0 1px rgba(var(--cyan-rgb), 0.28), 0 8px 40px -8px rgba(var(--cyan-rgb), 0.32);
+  --glass-tint-mint: rgba(var(--mint-rgb), 0.09);
+  --glass-tint-cyan: rgba(var(--cyan-rgb), 0.09);
+  --glass-tint-violet: rgba(var(--violet-rgb), 0.11);
 
-  --gradient-brand: linear-gradient(115deg, var(--mint) 0%, var(--cyan) 55%, var(--violet) 100%);
-  --gradient-line: linear-gradient(90deg, transparent, var(--mint), var(--cyan), transparent);
-  --gradient-text: linear-gradient(120deg, var(--mint) 0%, var(--cyan) 60%, var(--violet) 110%);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 16px 38px -14px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 34px 72px -24px rgba(0, 0, 0, 0.88);
+  --glow-mint: 0 0 0 1px rgba(var(--mint-rgb), 0.34), 0 10px 42px -10px rgba(var(--mint-rgb), 0.36);
+  --glow-cyan: 0 0 0 1px rgba(var(--cyan-rgb), 0.34), 0 10px 42px -10px rgba(var(--cyan-rgb), 0.36);
+  --glow-violet: 0 0 0 1px rgba(var(--violet-rgb), 0.36), 0 12px 44px -10px rgba(var(--violet-rgb), 0.36);
+
+  --gradient-brand: linear-gradient(115deg, var(--mint) 0%, var(--cyan) 52%, var(--violet) 100%);
+  --gradient-prism: linear-gradient(
+    130deg,
+    rgba(var(--mint-rgb), 0.24) 0%,
+    rgba(var(--cyan-rgb), 0.2) 48%,
+    rgba(var(--violet-rgb), 0.24) 100%
+  );
+  --gradient-line: linear-gradient(90deg, transparent, var(--mint), var(--cyan), var(--violet), transparent);
+  --gradient-text: linear-gradient(120deg, var(--mint) 0%, var(--cyan) 55%, var(--violet) 105%);
 
   /* ------------------------------------------------------------ typography */
   --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Consolas, monospace;
 
-  /* Fluid scale — min at 360px, max at 1440px. */
+  /* Fluid scale — balanced for 2-column hero & crisp readability. */
   --step--2: clamp(0.69rem, 0.67rem + 0.1vw, 0.75rem);
   --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
   --step-0: clamp(0.94rem, 0.91rem + 0.15vw, 1rem);
-  --step-1: clamp(1.1rem, 1.03rem + 0.35vw, 1.25rem);
-  --step-2: clamp(1.3rem, 1.16rem + 0.7vw, 1.6rem);
-  --step-3: clamp(1.55rem, 1.29rem + 1.3vw, 2.1rem);
-  --step-4: clamp(1.9rem, 1.4rem + 2.5vw, 3rem);
-  --step-5: clamp(2.4rem, 1.4rem + 5vw, 4.5rem);
-  --step-6: clamp(3rem, 0.8rem + 11vw, 9rem);
+  --step-1: clamp(1.08rem, 1.02rem + 0.3vw, 1.22rem);
+  --step-2: clamp(1.28rem, 1.15rem + 0.65vw, 1.56rem);
+  --step-3: clamp(1.52rem, 1.28rem + 1.2vw, 2.05rem);
+  --step-4: clamp(1.85rem, 1.4rem + 2.2vw, 2.85rem);
+  --step-5: clamp(2.35rem, 1.4rem + 4.4vw, 4.1rem);
+  --step-6: clamp(2.85rem, 1.35rem + 6.4vw, 6.2rem);
 
-  --leading-tight: 1.05;
+  --leading-tight: 1.04;
   --leading-snug: 1.25;
   --leading-normal: 1.65;
   --tracking-tight: -0.03em;
@@ -86,14 +101,14 @@
 
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
-  --shell: 1180px;
-  --shell-narrow: 820px;
+  --shell: 1220px;
+  --shell-narrow: 840px;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
-  --section-gap: clamp(4.5rem, 9vw, 8.5rem);
+  --section-gap: clamp(4.5rem, 8.5vw, 8rem);
 
   /* ------------------------------------------------------------- motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -110,49 +125,69 @@
   --z-nav: 60;
   --z-cursor: 9999;
 
+  color-scheme: dark light;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+    --gradient-brand: linear-gradient(115deg in oklch, var(--mint) 0%, var(--cyan) 52%, var(--violet) 100%);
+    --gradient-text: linear-gradient(120deg in oklch, var(--mint) 0%, var(--cyan) 55%, var(--violet) 105%);
+    --gradient-line: linear-gradient(90deg in oklab, transparent, var(--mint), var(--cyan), var(--violet), transparent);
+  }
+}
+
+[data-theme='dark'] {
   color-scheme: dark;
 }
 
 /* ==========================================================================
-   Light theme — same tokens, re-pointed. Accents darken so they stay
-   readable on white; glass becomes a frosted grey rather than a frosted white.
+   Light theme — translucent frosted glass with crisp contrast.
    ========================================================================== */
 
 [data-theme='light'] {
-  --mint: #00a06a;
-  --mint-dim: #00845a;
+  --mint: #009c66;
+  --mint-dim: #007f54;
   --cyan: #0284c7;
   --cyan-dim: #036aa1;
   --violet: #6d5cf0;
+  --magenta: #db2777;
 
-  --mint-rgb: 0, 160, 106;
+  --mint-rgb: 0, 156, 102;
   --cyan-rgb: 2, 132, 199;
   --violet-rgb: 109, 92, 240;
+  --magenta-rgb: 219, 39, 119;
 
-  --void: #f5f7fa;
+  --void: #f4f7fb;
   --surface-0: #ffffff;
   --surface-1: #ffffff;
-  --surface-2: #f2f5f9;
-  --surface-3: #e8edf4;
+  --surface-2: #eff3f9;
+  --surface-3: #e3eaf3;
 
   --ink: #10141c;
-  --ink-soft: #3d4657;
-  --ink-mute: #5f6879;
-  --ink-faint: #8b93a3;
+  --ink-soft: #374151;
+  --ink-mute: #596375;
+  --ink-faint: #848e9f;
 
   --line: rgba(16, 20, 28, 0.1);
   --line-strong: rgba(16, 20, 28, 0.18);
 
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(16, 20, 28, 0.1);
-  --glass-highlight: rgba(16, 20, 28, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-hover: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(16, 20, 28, 0.11);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
 
-  --shadow-sm: 0 1px 2px rgba(16, 20, 28, 0.06);
-  --shadow-md: 0 12px 28px -14px rgba(16, 20, 28, 0.2);
-  --shadow-lg: 0 30px 60px -28px rgba(16, 20, 28, 0.28);
-  --glow-mint: 0 0 0 1px rgba(var(--mint-rgb), 0.3), 0 10px 34px -12px rgba(var(--mint-rgb), 0.35);
-  --glow-cyan: 0 0 0 1px rgba(var(--cyan-rgb), 0.3), 0 10px 34px -12px rgba(var(--cyan-rgb), 0.35);
+  --glass-tint-mint: rgba(var(--mint-rgb), 0.1);
+  --glass-tint-cyan: rgba(var(--cyan-rgb), 0.1);
+  --glass-tint-violet: rgba(var(--violet-rgb), 0.1);
+
+  --shadow-sm: 0 2px 6px rgba(16, 20, 28, 0.06);
+  --shadow-md: 0 14px 32px -14px rgba(16, 20, 28, 0.18);
+  --shadow-lg: 0 32px 64px -26px rgba(16, 20, 28, 0.24);
+  --glow-mint: 0 0 0 1px rgba(var(--mint-rgb), 0.3), 0 10px 34px -12px rgba(var(--mint-rgb), 0.34);
+  --glow-cyan: 0 0 0 1px rgba(var(--cyan-rgb), 0.3), 0 10px 34px -12px rgba(var(--cyan-rgb), 0.34);
+  --glow-violet: 0 0 0 1px rgba(var(--violet-rgb), 0.3), 0 10px 34px -12px rgba(var(--violet-rgb), 0.34);
 
   color-scheme: light;
 }

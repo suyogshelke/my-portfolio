@@ -6,6 +6,7 @@ const LINKS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'github', label: 'GitHub' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -13,7 +14,7 @@ const LINKS = [
 
 const SECTION_IDS = LINKS.map((l) => l.id);
 
-export default function Nav({ name, theme, onToggleTheme }) {
+export default function Nav({ name, theme, onToggleTheme, motionPaused, onToggleMotion }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -65,6 +66,17 @@ export default function Nav({ name, theme, onToggleTheme }) {
 
           <div className="nav__actions">
             <button
+              type="button"
+              className="nav__icon-btn"
+              onClick={onToggleMotion}
+              aria-label={motionPaused ? 'Play ambient animations' : 'Pause ambient animations'}
+              title={motionPaused ? 'Play ambient animations' : 'Pause ambient animations'}
+            >
+              <Icon name={motionPaused ? 'play' : 'pause'} size={15} />
+            </button>
+
+            <button
+              type="button"
               className="nav__icon-btn"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -81,6 +93,7 @@ export default function Nav({ name, theme, onToggleTheme }) {
             </a>
 
             <button
+              type="button"
               className="nav__icon-btn nav__burger"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}

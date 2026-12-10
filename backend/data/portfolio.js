@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every word on the portfolio.
- * Edit this file and the site updates -- no React changes needed.
+ * Edit this file and run `npm run sync-content` so the offline fallback matches.
  */
 
 const portfolio = {
@@ -10,12 +10,12 @@ const portfolio = {
     handle: 'suyogshelke',
     // Cycled by the typewriter in the hero.
     roles: [
-      'full-stack web apps',
-      'Java + Spring backends',
-      'React interfaces',
-      'data-driven tools',
+      'full-stack React & Django apps',
+      'MERN social platforms',
+      'role-based REST APIs',
+      'scalable Python & Java systems',
     ],
-    tagline: 'Software engineer in the making',
+    tagline: 'Full Stack Development (React, Python, Java)',
     location: 'Pune, Maharashtra, India',
     status: 'Open to SDE internships and 2027 new-grad roles',
     available: true,
@@ -23,15 +23,20 @@ const portfolio = {
     phone: '+91 82758 53597',
     resumeFile: 'suyog-shelke-resume.pdf',
     summary:
-      'I am an MCA student at MIT World Peace University, Pune, building full-stack web applications with Java, React and Node. Two software internships taught me the part school does not: reading someone else’s code, finding the slow line, and shipping something that holds up. I am looking for a software engineering role where I can keep doing that with people who are better at it than me.',
+      'MCA student (graduating 2027) with full-stack experience in React, Django, and Node.js, and two Python internships. Built CiviGo, a civic-issue platform with role-based dashboards and secure REST APIs, and Gamer-IN, a MERN social platform with JWT authentication. Strong foundation in OOP and algorithms. Seeking a software engineering role where I can build scalable, user-facing products.',
     bio: [
-      'I started with C++ in my first year because it was on the syllabus, then stayed with programming because debugging turned out to be the most satisfying puzzle I had found. A BCA in Applied Data Science gave me the statistics; the MCA is giving me the engineering.',
-      'Most of what I know how to do I learned by breaking a project and fixing it. The Civic System app taught me database design because I modelled it wrong the first time. My internship at EISystems taught me profiling because my code was slow and someone senior showed me why.',
-      'Outside the editor I open the batting for my college side, run a cricket YouTube channel, and lose evenings to GTA V. I am also four languages deep, which is mostly useful for ordering food.',
+      'I am an MCA student (graduating 2027) at MIT World Peace University, Pune, following a B.C.A. in Applied Data Science. That combination gave me statistical thinking from data science and engineering discipline across React, Django, Node.js, Python, and Java.',
+      'Most of what I know comes from shipping full-stack systems end to end. Building CiviGo taught me multi-role architecture across Citizen, Officer, and Admin workflows with Firebase JWT verification, Django REST APIs, and Recharts analytics. Building Gamer-IN sharpened my MERN stack craft with communities, media uploads, and protected routes.',
+      'Across two Python internships and my cybersecurity training with IBM SkillsBuild, I focused on writing maintainable OOP code, analyzing algorithm complexity, and securing authentication and API pipelines. Away from the screen, I play cricket and unwind with video games.',
     ],
     socials: [
-      { label: 'GitHub', handle: '@Suyogshelke', url: 'https://github.com/Suyogshelke', icon: 'github' },
-      { label: 'LinkedIn', handle: 'suyog-shelke', url: 'https://linkedin.com/in/suyog-shelke-46700b2a8', icon: 'linkedin' },
+      { label: 'GitHub', handle: '@suyogshelke', url: 'https://github.com/suyogshelke', icon: 'github' },
+      {
+        label: 'LinkedIn',
+        handle: 'suyog-shelke-46700b2a8',
+        url: 'https://linkedin.com/in/suyog-shelke-46700b2a8',
+        icon: 'linkedin',
+      },
       { label: 'Email', handle: 'suyog2551@gmail.com', url: 'mailto:suyog2551@gmail.com', icon: 'mail' },
     ],
   },
@@ -39,29 +44,35 @@ const portfolio = {
   /* Hero stat rail -- these count up when scrolled into view. */
   stats: [
     { value: 8.01, suffix: '/10', label: 'BCA CGPA', note: 'Applied Data Science', decimals: 2 },
-    { value: 92.4, suffix: '%', label: 'Class X', note: 'Yeshwant Vidyalaya', decimals: 1 },
-    { value: 2, suffix: '', label: 'Internships', note: 'Python + data science', decimals: 0 },
-    { value: 30, suffix: '%', label: 'Runtime errors cut', note: 'At EISystems', decimals: 0 },
+    { value: 7.47, suffix: '/10', label: 'MCA CGPA', note: 'MIT-WPU, Pune', decimals: 2 },
+    { value: 2, suffix: '', label: 'Internships', note: 'Python + Data Science', decimals: 0 },
+    { value: 2027, suffix: '', label: 'MCA Graduating', note: 'Full-Stack SDE', decimals: 0 },
   ],
 
   experience: [
     {
       id: 'mainflow',
-      role: 'Software Intern, Data Science',
+      role: 'Data Science Intern',
       company: 'Main Flow Services and Technologies',
       type: 'Internship',
       start: 'Jul 2024',
       end: 'Sep 2024',
       duration: '2 months',
-      location: 'Remote — Noida, Uttar Pradesh',
+      location: 'Remote — Noida, Sector 63, Uttar Pradesh',
       summary:
-        'Joined a data science pod and shipped Python work against real datasets instead of tutorial ones.',
+        'Completed a 2-month virtual internship in Data Science, utilizing Python to develop and implement real-world projects.',
       highlights: [
-        'Built and delivered two end-to-end Python projects over an eight-week engagement, from raw data to a documented result.',
-        'Wrote the cleaning and transformation layer for datasets that arrived inconsistent, which is where most of the actual time went.',
-        'Reviewed my approach weekly with senior engineers and learned to defend a design decision out loud.',
+        'Completed a 2-month virtual internship in Data Science, utilizing Python to develop and implement real-world projects, applying Object-Oriented Programming, Object-Oriented Design, Algorithms, and complexity analysis.',
+        'Gained hands-on experience collaborating with senior professionals and contributed to high-quality pull requests with good test coverage.',
       ],
-      stack: ['Python', 'pandas', 'NumPy', 'Data Science'],
+      stack: [
+        'Python',
+        'Data Science',
+        'Object-Oriented Design',
+        'Algorithms',
+        'Complexity Analysis',
+        'OOP',
+      ],
     },
     {
       id: 'eisystems',
@@ -73,11 +84,11 @@ const portfolio = {
       duration: '2 months',
       location: 'Ghaziabad, Uttar Pradesh',
       summary:
-        'Python-focused internship where I spent most of my time making existing code correct and faster.',
+        'Python-focused internship focused on improving code correctness, maintainability, and runtime reliability.',
       highlights: [
-        'Cut runtime errors by 30% across the assigned modules by adding input validation and replacing brittle control flow.',
-        'Refactored nested loops into dictionary lookups after profiling showed where the time was actually going.',
-        'Applied OOP and file handling properly for the first time — the difference between passing an assignment and writing something maintainable.',
+        'Cut runtime errors by 30% across assigned modules by adding input validation and replacing brittle control flow.',
+        'Refactored nested loops into dictionary lookups after profiling bottlenecks.',
+        'Applied OOP and file handling practices to produce modular, maintainable Python scripts.',
       ],
       stack: ['Python', 'OOP', 'Data Structures', 'File Handling', 'Debugging'],
     },
@@ -85,42 +96,75 @@ const portfolio = {
 
   projects: [
     {
-      id: 'civic-system',
-      name: 'Civic System',
+      id: 'civigo',
+      name: 'CiviGo — Civic Engagement Platform',
       category: 'web',
       featured: true,
       role: 'Full Stack Developer',
       period: '2025 — 2026',
-      status: 'Active',
-      blurb: 'A civic issue reporting platform for residents and municipal staff.',
+      status: 'Live',
+      theme: 'emerald',
+      previewUrl: 'civigo.web.app',
+      previewTag: 'Civic Engagement · React + Django',
+      previewMetrics: ['Citizen · Officer · Admin', 'Firebase JWT', 'Recharts Analytics'],
+      blurb:
+        'A full-stack civic engagement web application bridging citizens and local authorities by streamlining issue reporting and resolution.',
       description:
-        'Residents file a complaint with a location and a photo; staff triage it from a dashboard and the reporter can follow the status. I designed the schema, wrote the servlet layer and built both interfaces.',
+        'Built with React, Python, Django REST Framework, Firebase Authentication, and Bootstrap, featuring role-based dashboards (Citizen, Officer, Admin) and an analytics view powered by Recharts.',
       highlights: [
-        'Normalised the MySQL schema across users, complaints, departments and status history after the first flat design made reporting queries painful.',
-        'Used Firebase for auth and image storage so the Java layer only handles application logic.',
-        'Currently porting the frontend to React and evaluating MongoDB for the complaint documents.',
+        'Built role-based dashboards (Citizen, Officer, Admin) allowing users to report issues, track real-time status updates, and provide feedback on resolved complaints.',
+        'Integrated Firebase Authentication with JWT verification for secure user access and role management.',
+        'Designed an administrator analytics dashboard using Recharts to visualize complaint categories, track resolution times, and monitor officer performance.',
+        'Developed a robust REST API using Python and Django REST Framework to handle complaint pipelines and user data.',
       ],
-      stack: ['Java', 'MySQL', 'Firebase', 'JSP', 'Servlets'],
-      links: [{ label: 'Source', url: 'https://github.com/suyogshelke/project-CivicSystem' }],
+      stack: [
+        'React',
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'Firebase Authentication',
+        'Bootstrap',
+        'Recharts',
+        'Firebase Hosting',
+      ],
+      links: [
+        { label: 'Live App', url: 'https://civigo.web.app', kind: 'live' },
+        { label: 'GitHub', url: 'https://github.com/suyogshelke/CiviGo', kind: 'github' },
+      ],
     },
     {
-      id: 'lyric-extractor',
-      name: 'Lyric Extractor',
-      category: 'data',
+      id: 'gamer-in',
+      name: 'Gamer-IN',
+      category: 'web',
       featured: true,
-      role: 'Developer',
-      period: 'Jun 2024 — Jul 2024',
-      status: 'Shipped',
-      blurb: 'A desktop app that fetches song lyrics from a title and artist.',
+      role: 'Full Stack Developer',
+      period: 'Jul 2026 — Present',
+      status: 'Active',
+      theme: 'violet',
+      previewUrl: 'github.com/suyogshelke/Gamer-IN',
+      previewTag: 'Social Gaming · MERN Stack',
+      previewMetrics: ['Posts & Communities', 'JWT Auth + Uploads', 'Achievements & Feed'],
+      blurb:
+        'A full-stack social gaming platform built on the MERN stack with communities, achievements, discovery, and real-time social interactions.',
       description:
-        'A Tkinter GUI over a lyrics API. You type a song and an artist, it handles the request, the misses and the messy responses, and prints clean formatted lyrics.',
+        'Responsive dark gaming UI with reusable React components backed by Node.js, Express.js, MongoDB, Mongoose, JWT authentication, media uploads, and seeded demo data.',
       highlights: [
-        'Wrapped the API in a small client that handles rate limits, timeouts and missing tracks instead of crashing on them.',
-        'Kept the fetch off the UI thread so the window stays responsive while a request is in flight.',
-        'Caches results in memory so re-searching the same track is instant.',
+        'Built a social platform for gamers with posts, communities, profiles, achievements, follows, likes, comments, and notifications.',
+        'Implemented JWT authentication, protected routes, media uploads, game discovery, search, and seeded demo data.',
+        'Designed a responsive dark gaming UI with reusable React components.',
       ],
-      stack: ['Python', 'Tkinter', 'REST APIs', 'Requests'],
-      links: [{ label: 'Source', url: 'https://github.com/Suyogshelke' }],
+      stack: [
+        'React',
+        'Vite',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'Mongoose',
+        'JWT',
+        'Axios',
+        'Git/GitHub',
+      ],
+      links: [{ label: 'GitHub', url: 'https://github.com/suyogshelke/Gamer-IN', kind: 'github' }],
     },
     {
       id: 'portfolio',
@@ -130,16 +174,17 @@ const portfolio = {
       role: 'Designer + Developer',
       period: '2026',
       status: 'Live',
-      blurb: 'A React front end over an Express API, animated entirely in CSS.',
+      theme: 'cyan',
+      blurb: 'A React front end over an Express API with 3D motion graphics and live GitHub telemetry.',
       description:
-        'Every word on this site is served by a Node endpoint, so updating my resume means editing one data file. The motion — tilt, reveals, counters, the cursor light on my name — is hand-written CSS and a few small hooks, no animation library.',
+        'Served by Express endpoints for portfolio content, live GitHub activity, and Resend contact delivery, paired with translucent 3D glass UI elements, scroll-driven effects, and a bundled offline fallback.',
       highlights: [
-        'Content comes from GET /api/portfolio with a bundled fallback so the page still renders if the API is down.',
-        'Reveal, tilt, count-up and typewriter are four custom hooks totalling under 200 lines.',
-        'Every animation is disabled automatically under prefers-reduced-motion.',
+        'Content and GitHub activity stream from Express endpoints with bundled fallback resilience.',
+        '3D perspective stage, translucent motion layers, magnetic controls, and View Transitions.',
+        'Full reduced-motion and accessible keyboard pause support.',
       ],
-      stack: ['React', 'Vite', 'Node.js', 'Express', 'CSS'],
-      links: [{ label: 'Source', url: 'https://github.com/Suyogshelke' }],
+      stack: ['React', 'Vite', 'Node.js', 'Express', 'CSS 3D'],
+      links: [{ label: 'GitHub', url: 'https://github.com/suyogshelke/my-portfolio', kind: 'github' }],
     },
     {
       id: 'cricket-corner',
@@ -149,13 +194,13 @@ const portfolio = {
       role: 'Creator + Editor',
       period: '2023 — present',
       status: 'Ongoing',
-      blurb: 'A cricket YouTube channel I write, edit and publish.',
+      theme: 'amber',
+      blurb: 'A cricket YouTube channel I script, narrate, edit, and publish.',
       description:
-        'Match breakdowns and explainer videos. I write the script, record the narration, cut the video and manage the upload schedule — which has taught me more about holding an audience’s attention than any design article.',
+        'Match breakdowns and explainer videos covering strategy, player form, and match moments—sharpening storytelling, pacing, and audience retention.',
       highlights: [
         'Scripted and edited a library of narrated cricket explainers end to end.',
-        'Built a repeatable production pipeline so a video goes from idea to publish without rework.',
-        'Reading retention graphs is basically user analytics for storytelling.',
+        'Built a repeatable production pipeline from concept to publish.',
       ],
       stack: ['Video Editing', 'Scripting', 'Narration', 'Media Management'],
       links: [],
@@ -165,64 +210,74 @@ const portfolio = {
   /* level is self-assessed 0-100 and drives the animated meters. */
   skills: [
     {
-      group: 'Languages',
+      group: 'Programming Languages',
       icon: 'code',
       items: [
         { name: 'Java', level: 85 },
-        { name: 'Python', level: 82 },
-        { name: 'C++', level: 74 },
-        { name: 'JavaScript', level: 78 },
-        { name: 'SQL', level: 76 },
+        { name: 'Python', level: 84 },
+        { name: 'JavaScript', level: 82 },
+        { name: 'C++', level: 76 },
+        { name: 'HTML & CSS', level: 84 },
       ],
     },
     {
       group: 'Frameworks & Libraries',
       icon: 'layers',
       items: [
-        { name: 'React', level: 76 },
-        { name: 'Node.js / Express', level: 72 },
-        { name: 'pandas / NumPy', level: 70 },
-        { name: 'Tkinter', level: 68 },
+        { name: 'React', level: 84 },
+        { name: 'Node.js & Express.js', level: 80 },
+        { name: 'Django', level: 78 },
+        { name: 'Django REST Framework', level: 78 },
       ],
     },
     {
-      group: 'Data & Storage',
+      group: 'Databases',
       icon: 'database',
       items: [
-        { name: 'MySQL', level: 78 },
-        { name: 'SQLite', level: 72 },
-        { name: 'Firebase', level: 65 },
+        { name: 'MySQL', level: 80 },
+        { name: 'MongoDB', level: 78 },
+        { name: 'Firebase', level: 76 },
+        { name: 'SQLite', level: 74 },
       ],
     },
     {
       group: 'Tools & Platforms',
       icon: 'terminal',
       items: [
-        { name: 'Git & GitHub', level: 80 },
-        { name: 'VS Code', level: 88 },
-        { name: 'IntelliJ IDEA', level: 70 },
+        { name: 'Git, GitHub & GitLab', level: 84 },
+        { name: 'VS Code & Linux', level: 86 },
+        { name: 'Postman', level: 80 },
+        { name: 'Firebase Hosting / Vercel / Render', level: 78 },
+      ],
+    },
+    {
+      group: 'Concepts',
+      icon: 'spark',
+      items: [
+        { name: 'REST APIs & JWT Auth', level: 84 },
+        { name: 'OOP & OOD', level: 84 },
+        { name: 'Data Structures & Algorithms', level: 80 },
       ],
     },
   ],
 
   strengths: [
-    { title: 'Logical problem solving', detail: 'I break a problem down before I open the editor. Usually.' },
-    { title: 'Communication', detail: 'Comfortable explaining a technical decision to someone non-technical.' },
-    { title: 'Adaptability', detail: 'Two internships in two different stacks in one summer.' },
-    { title: 'Time management', detail: 'Full-time MCA, side projects and a YouTube channel in the same week.' },
-    { title: 'Teamwork', detail: 'I would rather ask early than block a team for two days.' },
+    { title: 'Communication', detail: 'Clear collaboration across technical teams and non-technical stakeholders.' },
+    { title: 'Adaptability', detail: 'Comfortable switching stacks across React, Django, MERN, and Java.' },
+    { title: 'Time Management', detail: 'Balancing full-time MCA coursework with shipped full-stack products.' },
+    { title: 'Teamwork', detail: 'Experienced in pull requests, reviews, and shipping features collaboratively.' },
+    { title: 'Logical Problem Solving', detail: 'Structured algorithmic breakdown sharpened through bootcamps and debugging.' },
   ],
 
   languages: [
     { name: 'English', level: 'Professional' },
     { name: 'Hindi', level: 'Native' },
     { name: 'Marathi', level: 'Native' },
-    { name: 'German', level: 'Elementary (A1)' },
   ],
 
   education: [
     {
-      degree: 'Master of Computer Applications',
+      degree: 'M.C.A — Master of Computer Applications',
       short: 'M.C.A',
       institute: 'MIT World Peace University',
       place: 'Pune',
@@ -232,7 +287,7 @@ const portfolio = {
       scoreMax: 10,
       scoreLabel: 'CGPA',
       current: true,
-      note: 'Advanced algorithms, software engineering, distributed systems.',
+      note: 'Full-stack engineering, advanced algorithms, software architecture, and distributed systems.',
     },
     {
       degree: 'B.C.A. — Applied Data Science',
@@ -245,86 +300,56 @@ const portfolio = {
       scoreMax: 10,
       scoreLabel: 'CGPA',
       current: false,
-      note: 'Statistics, machine learning foundations, database systems.',
-    },
-    {
-      degree: 'Class XII — Science',
-      short: 'XII',
-      institute: 'Rajarshi Shahu Junior Science College',
-      place: 'Maharashtra',
-      start: '2021',
-      end: '2021',
-      score: '87',
-      scoreMax: 100,
-      scoreLabel: 'Marks',
-      current: false,
-      note: 'Physics, Chemistry, Mathematics.',
-    },
-    {
-      degree: 'Class X',
-      short: 'X',
-      institute: 'Yeshwant Vidyalaya',
-      place: 'Maharashtra',
-      start: '2019',
-      end: '2019',
-      score: '92.40',
-      scoreMax: 100,
-      scoreLabel: 'Marks',
-      current: false,
-      note: 'Distinction.',
+      note: 'Applied data science, statistics, database systems, and programming foundations.',
     },
   ],
 
   certifications: [
     {
+      name: 'IBM SkillsBuild Cybersecurity BootCamp, BharatCares in collaboration with IBM',
+      issuer: 'IBM',
+      date: 'Oct 2026',
+      year: 2026,
+      summary:
+        '2-week intensive covering cybersecurity fundamentals, common attack types, secure coding basics for web applications, and applying authentication and API security in personal projects.',
+      topics: ['Cybersecurity Fundamentals', 'Secure Coding', 'Authentication & API Security'],
+    },
+    {
       name: 'Artificial Intelligence Foundations: Machine Learning',
-      issuer: 'LinkedIn Learning',
+      issuer: 'LinkedIn',
       date: 'Dec 2024',
       year: 2024,
-      topics: ['Supervised learning', 'Model evaluation'],
-    },
-    {
-      name: 'Data Science with R and Python',
-      issuer: 'Udemy',
-      date: 'May 2023',
-      year: 2023,
-      topics: ['R', 'Python', 'Visualisation'],
-    },
-    {
-      name: 'C & C++ Programming',
-      issuer: 'Udemy',
-      date: 'Dec 2022',
-      year: 2022,
-      topics: ['Pointers', 'Memory', 'STL'],
+      summary:
+        'Introductory course on machine learning fundamentals, AI concepts, key terminology, and common applications.',
+      topics: ['Machine Learning', 'AI Concepts', 'Model Evaluation'],
     },
   ],
 
   workshops: [
     {
-      name: 'Problem Solving Bootcamp',
-      detail: 'Five days on logical thinking, interview patterns and project design.',
+      name: '5-Day Problem Solving Bootcamp',
+      detail:
+        'Completed a 5-day Bootcamp focused on problem solving using logical thinking, interview preparation, and project design.',
       date: '2024',
     },
   ],
 
   interests: [
-    { name: 'Cricket', detail: 'Opening batsman, college side', icon: 'cricket' },
-    { name: 'Content creation', detail: 'Scripting and editing video', icon: 'video' },
-    { name: 'PC gaming', detail: 'GTA V, Phasmophobia', icon: 'game' },
-    { name: 'Mathematics', detail: 'Statistics and probability', icon: 'sigma' },
+    { name: 'Playing Cricket', detail: 'Opening batsman and match strategy enthusiast', icon: 'cricket' },
+    { name: 'Video Games', detail: 'Co-op, strategy, and competitive PC gaming', icon: 'game' },
   ],
 
   contact: {
     heading: 'Let us talk',
     blurb:
-      'I read every message. If you are hiring, collaborating on something, or just want to argue about cricket, the form works and so does my inbox.',
+      'I read every message. If you are hiring for SDE internships or 2027 new-grad roles, collaborating on a build, or want to discuss CiviGo or Gamer-IN, reach out here.',
     responseTime: 'Usually replies within a day',
   },
 
   meta: {
-    builtWith: ['React', 'Vite', 'Node.js', 'Express', 'CSS'],
+    builtWith: ['React', 'Vite', 'Node.js', 'Express', 'CSS 3D'],
     year: new Date().getFullYear(),
-    version: '2.0.0',
+    version: '2.1.0',
   },
 };
 

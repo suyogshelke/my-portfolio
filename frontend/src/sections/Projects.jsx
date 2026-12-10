@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Icon from '../components/Icon';
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
@@ -6,21 +7,69 @@ import { useTilt } from '../hooks/useTilt';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'web', label: 'Web' },
+  { id: 'web', label: 'Web Apps' },
   { id: 'data', label: 'Data & Tools' },
   { id: 'creative', label: 'Creative' },
 ];
 
+function ProjectPreview({ project }) {
+  if (!project.previewUrl) return null;
+  const isCiviGo = project.id === 'civigo';
+
+  return (
+    <div className={`project__preview project__preview--${project.theme || 'emerald'}`} aria-hidden="true">
+      <div className="project__preview-bar">
+        <span className="project__preview-dots">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span className="project__preview-url mono">{project.previewUrl}</span>
+        <span className="project__preview-tag mono">{project.previewTag}</span>
+      </div>
+
+      <div className="project__preview-body">
+        <div className="project__preview-pills">
+          {(project.previewMetrics || []).map((metric) => (
+            <span key={metric} className="project__preview-pill mono">
+              {metric}
+            </span>
+          ))}
+        </div>
+
+        {isCiviGo ? (
+          <div className="project__preview-bars" title="Admin analytics visual">
+            <span style={{ '--bar-h': '58%' }} />
+            <span style={{ '--bar-h': '86%' }} />
+            <span style={{ '--bar-h': '68%' }} />
+            <span style={{ '--bar-h': '94%' }} />
+            <span style={{ '--bar-h': '74%' }} />
+          </div>
+        ) : (
+          <div className="project__preview-pulse">
+            <span className="project__preview-orb" />
+            <span className="project__preview-line" />
+            <span className="project__preview-line project__preview-line--short" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function ProjectCard({ project, index }) {
-  // Featured cards are larger, so they get a slightly softer tilt.
-  const tilt = useTilt({ max: project.featured ? 7 : 9, scale: 1.012 });
+  const tilt = useTilt({ max: project.featured ? 7 : 9, scale: 1.015 });
 
   return (
     <article
-      className={`project tilt glass glass--lit ${project.featured ? 'project--featured' : ''}`}
-      style={{ '--delay': `${index * 80}ms` }}
+      className={`project project--${project.theme || 'emerald'} tilt glass glass--lit ${
+        project.featured ? 'project--featured' : ''
+      }`}
+      style={{ '--delay': `${index * 80}ms`, viewTransitionName: `project-${project.id}` }}
       {...tilt.bind}
     >
+      <div className="project__glow-border" aria-hidden="true" />
+
       <div className="project__top">
         <div className="project__heading">
           <h3 className="project__name">{project.name}</h3>
@@ -31,6 +80,8 @@ function ProjectCard({ project, index }) {
           {project.status}
         </span>
       </div>
+
+      <ProjectPreview project={project} />
 
       <p className="project__blurb">{project.blurb}</p>
       <p className="project__desc">{project.description}</p>
@@ -57,18 +108,23 @@ function ProjectCard({ project, index }) {
 
         <div className="project__links">
           <span className="project__period mono">{project.period}</span>
-          {project.links.map((link) => (
-            <a
-              key={link.url}
-              className="project__link"
-              href={link.url}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              {link.label}
-              <Icon name="external" size={13} />
-            </a>
-          ))}
+          {project.links.map((link) => {
+            const iconName =
+              link.kind === 'live' ? 'globe' : link.kind === 'github' ? 'github' : 'external';
+            return (
+              <a
+                key={link.url}
+                className={`project__link ${link.kind === 'live' ? 'project__link--live' : ''}`}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <Icon name={iconName} size={14} />
+                {link.label}
+                <Icon name="external" size={12} />
+              </a>
+            );
+          })}
         </div>
       </div>
 
@@ -85,11 +141,25 @@ export default function Projects({ projects }) {
     [projects, filter]
   );
 
-  // Only offer a filter that actually has projects behind it.
   const available = useMemo(
     () => FILTERS.filter((f) => f.id === 'all' || projects.some((p) => p.category === f.id)),
     [projects]
   );
+
+  const handleFilter = (next) => {
+    if (next === filter) return;
+    if (
+      typeof document !== 'undefined' &&
+      'startViewTransition' in document &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.startViewTransition(() => {
+        flushSync(() => setFilter(next));
+      });
+    } else {
+      setFilter(next);
+    }
+  };
 
   return (
     <section className="section projects" id="projects">
@@ -97,21 +167,23 @@ export default function Projects({ projects }) {
         <SectionHeader
           eyebrow="Projects"
           title="Things I have built"
-          lead="Each of these taught me something I could not have read in a textbook — usually by breaking first."
+          lead="Flagship full-stack applications built with React, Django REST, Node.js, MongoDB, and Firebase — shipped and versioned end to end."
           count={projects.length}
         />
 
         <Reveal dir="up" className="projects__filters">
           <div className="filter-row" role="tablist" aria-label="Filter projects by type">
             {available.map((f) => {
-              const count = f.id === 'all' ? projects.length : projects.filter((p) => p.category === f.id).length;
+              const count =
+                f.id === 'all' ? projects.length : projects.filter((p) => p.category === f.id).length;
               return (
                 <button
                   key={f.id}
+                  type="button"
                   role="tab"
                   aria-selected={filter === f.id}
                   className={`filter ${filter === f.id ? 'is-active' : ''}`}
-                  onClick={() => setFilter(f.id)}
+                  onClick={() => handleFilter(f.id)}
                 >
                   {f.label}
                   <span className="filter__count mono">{count}</span>
@@ -121,7 +193,6 @@ export default function Projects({ projects }) {
           </div>
         </Reveal>
 
-        {/* key on filter so cards re-mount and replay their entry animation */}
         <div className="projects__grid" key={filter}>
           {visible.map((project, i) => (
             <div

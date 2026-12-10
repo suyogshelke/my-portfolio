@@ -26,8 +26,8 @@ export default function About({ profile, strengths, languages, interests }) {
       <div className="shell">
         <SectionHeader
           eyebrow="About"
-          title="How I got here"
-          lead="Short version: a syllabus put C++ in front of me, and debugging turned out to be the best puzzle I had found."
+          title="How I build & learn"
+          lead="Blending a B.C.A. in Applied Data Science with an M.C.A. in Software Engineering — shipping full-stack products across React, Django, Node.js, and Java."
         />
 
         <div className="about__grid">
@@ -40,7 +40,7 @@ export default function About({ profile, strengths, languages, interests }) {
             ))}
 
             <Reveal dir="up" delay={340}>
-              <div className="about__languages glass">
+              <div className="about__languages glass glass--lit">
                 <h3 className="about__sub">Languages I speak</h3>
                 <ul className="about__lang-list">
                   {languages.map((lang) => (
@@ -64,7 +64,8 @@ export default function About({ profile, strengths, languages, interests }) {
                     src="/suyog1.jpg"
                     alt={`${profile.name} portrait`}
                   />
-                  <span className="about__portrait-ring" />
+                  <span className="about__portrait-ring" aria-hidden="true" />
+                  <span className="about__portrait-ring about__portrait-ring--outer" aria-hidden="true" />
                 </div>
                 <p className="about__portrait-name">{profile.name}</p>
                 <p className="about__portrait-role mono">{profile.tagline}</p>
@@ -86,8 +87,8 @@ export default function About({ profile, strengths, languages, interests }) {
             </Reveal>
 
             <Reveal dir="right" delay={220}>
-              <div className="about__interests glass">
-                <h3 className="about__sub">Away from the keyboard</h3>
+              <div className="about__interests glass glass--lit">
+                <h3 className="about__sub">Personal interests</h3>
                 <ul className="about__interest-list">
                   {interests.map((interest) => (
                     <li key={interest.name} className="about__interest">
@@ -110,7 +111,7 @@ export default function About({ profile, strengths, languages, interests }) {
         <div className="about__strengths">
           <Reveal dir="up">
             <h3 className="about__strengths-title">
-              What people say I am good at
+              Core strengths & soft skills
               <span className="about__strengths-rule" aria-hidden="true" />
             </h3>
           </Reveal>
