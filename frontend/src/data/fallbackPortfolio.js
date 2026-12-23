@@ -104,7 +104,18 @@ export const fallbackPortfolio = {
         "Algorithms",
         "Complexity Analysis",
         "OOP"
-      ]
+      ],
+      "certificate": {
+        "title": "Certificate of Internship — Data Science With Python",
+        "issuer": "Main Flow Services and Technologies Pvt. Ltd.",
+        "credentialId": "ID-13835",
+        "date": "25 Jul 2024 — 25 Sep 2024",
+        "image": "/mainflow-internship-certificate.jpg",
+        "imageWidth": 1262,
+        "imageHeight": 892,
+        "imageAlt": "Certificate of Internship presented to Suyog Nagnath Shelke for Data Science With Python at Main Flow Services and Technologies Pvt. Ltd. (25 July 2024 to 25 September 2024, ID-13835)",
+        "pdf": "/mainflow-internship-certificate.pdf"
+      }
     },
     {
       "id": "eisystems",

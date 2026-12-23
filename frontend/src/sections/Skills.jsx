@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import CertificateModal from '../components/CertificateModal';
 import Icon from '../components/Icon';
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
@@ -63,49 +64,6 @@ function SkillGroup({ group, index }) {
 export default function Skills({ skills, certifications, workshops, motionPaused, onToggleMotion }) {
   const ticker = skills.flatMap((g) => g.items.map((i) => i.name));
   const [activeCert, setActiveCert] = useState(null);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (activeCert && !dialog.open) {
-      dialog.showModal();
-    } else if (!activeCert && dialog.open) {
-      dialog.close();
-    }
-  }, [activeCert]);
-
-  // Light-dismiss fallback for browsers without native <dialog closedby="any">.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return undefined;
-
-    let pressedOutside = false;
-    const outside = (e) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    const onDown = (e) => {
-      pressedOutside = outside(e);
-    };
-    const onUp = (e) => {
-      if (pressedOutside && outside(e)) dialog.close();
-    };
-
-    dialog.addEventListener('pointerdown', onDown);
-    dialog.addEventListener('pointerup', onUp);
-    return () => {
-      dialog.removeEventListener('pointerdown', onDown);
-      dialog.removeEventListener('pointerup', onUp);
-    };
-  }, []);
-
-  const closeCert = () => {
-    const dialog = dialogRef.current;
-    if (dialog?.open) dialog.close();
-    setActiveCert(null);
-  };
 
   return (
     <section className="section skills" id="skills">
@@ -230,51 +188,7 @@ export default function Skills({ skills, certifications, workshops, motionPaused
         </div>
       </div>
 
-      {/* Native top-layer modal lightbox for inspecting the certificate full-size */}
-      <dialog
-        ref={dialogRef}
-        className="cert-modal glass glass--lit"
-        closedby="any"
-        aria-labelledby="cert-modal-title"
-        onClose={() => {
-          if (dialogRef.current) dialogRef.current.returnValue = '';
-          setActiveCert(null);
-        }}
-      >
-        {activeCert && (
-          <div className="cert-modal__inner">
-            <div className="cert-modal__head">
-              <div>
-                <h1 id="cert-modal-title" className="cert-modal__title">
-                  {activeCert.name}
-                </h1>
-                <p className="cert-modal__meta mono">
-                  {activeCert.issuer} · {activeCert.date}
-                  {activeCert.credentialId ? ` · ID: ${activeCert.credentialId}` : ''}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="cert-modal__close"
-                onClick={closeCert}
-                aria-label="Close certificate preview"
-                autoFocus
-              >
-                <Icon name="close" size={18} />
-              </button>
-            </div>
-            <div className="cert-modal__frame">
-              <img
-                className="cert-modal__img"
-                src={activeCert.image}
-                alt={activeCert.imageAlt || activeCert.name}
-                width={activeCert.imageWidth || 1521}
-                height={activeCert.imageHeight || 852}
-              />
-            </div>
-          </div>
-        )}
-      </dialog>
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </section>
   );
 }
