@@ -21,7 +21,7 @@ const portfolio = {
     available: true,
     email: 'suyog2551@gmail.com',
     phone: '+91 82758 53597',
-    resumeFile: 'suyog-shelke-resume.pdf',
+    resumeFile: 'Suyog_Shelke_Resume.pdf',
     summary:
       'MCA student (graduating 2027) with full-stack experience in React, Django, and Node.js, and two Python internships. Built CiviGo, a civic-issue platform with role-based dashboards and secure REST APIs, and Gamer-IN, a MERN social platform with JWT authentication. Strong foundation in OOP and algorithms. Seeking a software engineering role where I can build scalable, user-facing products.',
     bio: [

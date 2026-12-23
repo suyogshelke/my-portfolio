@@ -122,7 +122,7 @@ export default function Hero({ profile, stats, apiStatus, github, motionPaused }
                 Get in touch
               </MagneticButton>
 
-              <a className="hero__resume" href={resumeUrl} download>
+              <a className="hero__resume" href={resumeUrl} download={profile.resumeFile}>
                 <Icon name="download" size={15} />
                 Resume
               </a>
