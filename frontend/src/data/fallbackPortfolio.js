@@ -138,7 +138,17 @@ export const fallbackPortfolio = {
         "Data Structures",
         "File Handling",
         "Debugging"
-      ]
+      ],
+      "certificate": {
+        "title": "Certificate of Internship — Python Programming",
+        "issuer": "EISystems Technologies · Robokwik",
+        "credentialId": "EIS/AICT/24SP-1566",
+        "date": "5 Jun 2024 — 31 Jul 2024",
+        "image": "/eisystems-internship-certificate.jpg",
+        "imageWidth": 997,
+        "imageHeight": 710,
+        "imageAlt": "Certificate of Internship presented to Suyog Nagnath Shelke for Python Programming at EISystems Technologies (5 June to 31 July 2024, Certificate ID: EIS/AICT/24SP-1566)"
+      }
     }
   ],
   "projects": [

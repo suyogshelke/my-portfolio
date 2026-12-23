@@ -119,6 +119,9 @@ export default function Experience({ experience }) {
                         className="timeline__cert-preview"
                         onClick={() => setActiveCert(job.certificate)}
                         aria-label={`View full ${job.certificate.title}`}
+                        style={{
+                          aspectRatio: `${job.certificate.imageWidth} / ${job.certificate.imageHeight}`,
+                        }}
                       >
                         <img
                           className="timeline__cert-img"
