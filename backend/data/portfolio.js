@@ -307,9 +307,15 @@ const portfolio = {
   certifications: [
     {
       name: 'IBM SkillsBuild Cybersecurity BootCamp, BharatCares in collaboration with IBM',
-      issuer: 'IBM',
-      date: 'Oct 2026',
+      issuer: 'BharatCares · In collaboration with IBM',
+      date: '5 Oct — 19 Oct 2026',
       year: 2026,
+      credentialId: 'BHIBMCSB00163',
+      image: '/ibm-skillsbuild-certificate.jpg',
+      imageWidth: 1521,
+      imageHeight: 852,
+      imageAlt:
+        'Certificate of Training for completing the 2-Week IBM SkillsBuild Cybersecurity BootCamp in association with BharatCares (5 Oct 2026 to 19 Oct 2026, Unique ID: BHIBMCSB00163)',
       summary:
         '2-week intensive covering cybersecurity fundamentals, common attack types, secure coding basics for web applications, and applying authentication and API security in personal projects.',
       topics: ['Cybersecurity Fundamentals', 'Secure Coding', 'Authentication & API Security'],

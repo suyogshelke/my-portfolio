@@ -306,8 +306,10 @@
 
   .tilt,
   .magnetic,
-  .hero-3d__scene {
+  .hero-3d__scene,
+  .cert__preview {
     transform: none !important;
+    scale: 1 !important;
     transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease !important;
   }
 }
