@@ -198,25 +198,6 @@ const portfolio = {
       stack: ['React', 'Vite', 'Node.js', 'Express', 'CSS 3D'],
       links: [{ label: 'GitHub', url: 'https://github.com/suyogshelke/my-portfolio', kind: 'github' }],
     },
-    {
-      id: 'cricket-corner',
-      name: 'Cricket Corner',
-      category: 'creative',
-      featured: false,
-      role: 'Creator + Editor',
-      period: '2023 — present',
-      status: 'Ongoing',
-      theme: 'amber',
-      blurb: 'A cricket YouTube channel I script, narrate, edit, and publish.',
-      description:
-        'Match breakdowns and explainer videos covering strategy, player form, and match moments—sharpening storytelling, pacing, and audience retention.',
-      highlights: [
-        'Scripted and edited a library of narrated cricket explainers end to end.',
-        'Built a repeatable production pipeline from concept to publish.',
-      ],
-      stack: ['Video Editing', 'Scripting', 'Narration', 'Media Management'],
-      links: [],
-    },
   ],
 
   /* level is self-assessed 0-100 and drives the animated meters. */

@@ -161,6 +161,11 @@ export default function Projects({ projects }) {
     }
   };
 
+  const soloStandard = useMemo(
+    () => visible.filter((p) => !p.featured).length === 1,
+    [visible]
+  );
+
   return (
     <section className="section projects" id="projects">
       <div className="shell">
@@ -171,33 +176,37 @@ export default function Projects({ projects }) {
           count={projects.length}
         />
 
-        <Reveal dir="up" className="projects__filters">
-          <div className="filter-row" role="tablist" aria-label="Filter projects by type">
-            {available.map((f) => {
-              const count =
-                f.id === 'all' ? projects.length : projects.filter((p) => p.category === f.id).length;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === f.id}
-                  className={`filter ${filter === f.id ? 'is-active' : ''}`}
-                  onClick={() => handleFilter(f.id)}
-                >
-                  {f.label}
-                  <span className="filter__count mono">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
+        {available.length > 2 && (
+          <Reveal dir="up" className="projects__filters">
+            <div className="filter-row" role="tablist" aria-label="Filter projects by type">
+              {available.map((f) => {
+                const count =
+                  f.id === 'all' ? projects.length : projects.filter((p) => p.category === f.id).length;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={filter === f.id}
+                    className={`filter ${filter === f.id ? 'is-active' : ''}`}
+                    onClick={() => handleFilter(f.id)}
+                  >
+                    {f.label}
+                    <span className="filter__count mono">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+        )}
 
         <div className="projects__grid" key={filter}>
           {visible.map((project, i) => (
             <div
               key={project.id}
-              className={`projects__cell anim-pop ${project.featured ? 'projects__cell--wide' : ''}`}
+              className={`projects__cell anim-pop ${
+                project.featured || soloStandard ? 'projects__cell--wide' : ''
+              }`}
               style={{ '--delay': `${i * 90}ms` }}
             >
               <ProjectCard project={project} index={i} />
